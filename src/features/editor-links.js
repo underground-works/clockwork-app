@@ -19,8 +19,9 @@ export class EditorLinks
 				'textmate': (file, line) => `txmt://open?url=file://${file}&line=${line}`,
 				'vs-code': (file, line) => `vscode://file/${file}:${line}`,
 				'netbeans': (file, line) => `netbeans://open/?f=${file}:${line}`,
-        			'cursor': (file, line) => `cursor://file/${file}:${line}`
-			}
+      	'cursor': (file, line) => `cursor://file/${file}:${line}`,
+  			'zed': (file, line) => `zed://file/${file}:${line}`
+		}
 
 			let editor = this.settings.global.editor
 

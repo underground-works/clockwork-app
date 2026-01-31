@@ -41,10 +41,11 @@
 
 				<div class="controls">
 					<select id="settings-editor" v-model="$settings.global.editor" @change="save">
-						<option value="phpstorm">PhpStorm</option>
-						<option value="sublime">Sublime Text</option>
-						<option value="vs-code">Visual Studio Code</option>
-					</select>
+					<option value="phpstorm">PhpStorm</option>
+					<option value="sublime">Sublime Text</option>
+					<option value="vs-code">Visual Studio Code</option>
+					<option value="zed">Zed</option>
+				</select>
 
 					<div class="help-text" v-if="$settings.global.editor == 'sublime'">
 						Requires <a href="https://github.com/inopinatus/sublime_url" target="_blank">sublime_url</a> on MacOS. Not supported on other platforms.
