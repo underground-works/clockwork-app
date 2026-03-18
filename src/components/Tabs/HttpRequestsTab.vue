@@ -1,5 +1,20 @@
 <template>
 	<div v-if="active">
+		<div class="counters-row">
+			<div class="counter">
+				<div class="counter-value">{{$request.httpRequests.length}}</div>
+				<div class="counter-title">requests</div>
+			</div>
+			<div class="counter" v-for="(count, method) in requestCountsByMethod" :key="method">
+				<div class="counter-value">{{count}}</div>
+				<div class="counter-title">{{method}}</div>
+			</div>
+			<div class="counter">
+				<div class="counter-value">{{httpDurationRounded}}&nbsp;ms</div>
+				<div class="counter-title">time</div>
+			</div>
+		</div>
+
 		<details-table title="HTTP Requests" icon="compass" :columns="[ 'Request', 'Status', 'Duration', '' ]" :items="$request.httpRequests" :filter="filter" filter-example="&quot;/users&quot; method:post" class="http-requests-requests">
 			<template v-slot:body="{ items }">
 				<template v-for="request, index in items" :key="`${$request.id}-http-requests-${index}`">
@@ -50,7 +65,22 @@ export default {
 		]),
 
 		showRequest: null
-	})
+	}),
+	computed: {
+		requestCountsByMethod() {
+			const counts = {};
+
+			this.$request.httpRequests.forEach(request => {
+				const method = request.request.method.toUpperCase();
+				counts[method] = (counts[method] || 0) + 1;
+			});
+
+			return counts;
+		},
+		httpDurationRounded() {
+			return Math.round(this.$request.httpRequests.reduce((acc, request) => acc + (request.duration || 0), 0));
+		}
+	}
 }
 </script>
 
