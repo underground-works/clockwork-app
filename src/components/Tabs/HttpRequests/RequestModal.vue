@@ -133,7 +133,7 @@
 
                         <code v-else-if="hasJsonResponse" v-html="request.response.body"></code>
 
-                        <iframe v-else ref="responseContent" :srcdoc="request.response.body"></iframe>
+                        <iframe v-else ref="responseContent" :srcdoc="request.response.body" sandbox=""></iframe>
                     </div>
                 </div>
 
