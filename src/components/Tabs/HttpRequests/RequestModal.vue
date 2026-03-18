@@ -133,7 +133,7 @@
 
                         <code v-else-if="hasJsonResponse" v-html="request.response.body"></code>
 
-                        <iframe v-else ref="responseContent" :srcdoc="request.response.body" sandbox=""></iframe>
+                        <iframe v-else ref="responseContent" :srcdoc="sanitizeHtmlForPreview(request.response.body)" sandbox=""></iframe>
                     </div>
                 </div>
 
@@ -223,6 +223,16 @@ export default {
         
         formatBytesSpeed(value) {
             return `${this.formatBytesSize(value)}/s`
+        },
+
+        sanitizeHtmlForPreview(html) {
+            if (! html) return ''
+
+            // Prevent navigation when clicking links
+            const base = `<base href="about:srcdoc">`;
+            return html
+                .replace(/<base[^>]*>/gi, '')              // strip existing
+                .replace(/(<head[^>]*>)/i, `$1\n${base}`); // inject our own
         }
     }
 }
